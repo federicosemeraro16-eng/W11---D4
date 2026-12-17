@@ -4,6 +4,8 @@ import { baseUrl } from "../config/api"
 import { useFetch } from "../hooks/useFetch"
 import type { ArticleDataFormat } from "../types/Article"
 import { Container, Card, Button, Spinner, Alert } from "react-bootstrap"
+import { useAppDispatch, useAppSelector } from "../redux/hooks"
+import { addToSaved } from "../redux/savedSlice"
 
 
 const DetailComponent = () => {
@@ -11,6 +13,9 @@ const DetailComponent = () => {
     const { elementId } = useParams<{ elementId: string }>()
 
     const { data, isLoading, fetchError } = useFetch<ArticleDataFormat>(`${baseUrl}articles/${elementId}/`)
+
+    const dispatch = useAppDispatch()
+    const content = useAppSelector((state) => state.saved.content)
 
 
 
@@ -31,7 +36,7 @@ const DetailComponent = () => {
                     </Card.Text>
                     <div className="d-flex gap-2">
                         <a href={data.url} target="_blank" rel="noreferrer" className="btn btn-success">Leggi l'articolo completo</a>
-                        <Button variant="outline-warning">Salva</Button>
+                        <Button variant="outline-warning" onClick={() => dispatch(addToSaved(data.title))}>{content.includes(data.title) ? 'Già salvato' : 'Salva'}</Button>
                     </div>
                 </Card.Body>
             </Card>
