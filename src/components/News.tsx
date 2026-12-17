@@ -1,8 +1,11 @@
-
+import { Container } from "react-bootstrap"
 
 const News = () => {
     return (
-        <h2>Benvenuti su Spaceflight News</h2>
+        <Container className="text-center mt-2">
+         <h2>Benvenuti su Spaceflight News</h2>
+         <p className="text-muted">Le ultime notizie sui voli spaziali</p>
+        </Container>
     )
 }
 

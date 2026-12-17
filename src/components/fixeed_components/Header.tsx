@@ -9,8 +9,8 @@ const Header = () => {
                 <Container>
                     <Navbar.Brand as={Link} to="/">Space-Flight-News </Navbar.Brand>
                     <Navbar.Toggle aria-controls="basic-navbar-nav" />
-                    <Navbar.Collapse id="basic-navbar-nav">
-                        <Nav className="me-auto">
+                    <Navbar.Collapse className="justify-content-end" id="basic-navbar-nav">
+                        <Nav>
                             <Nav.Link  as={NavLink} to ="/" end >Notizie</Nav.Link>
                             <Nav.Link as={NavLink}to="/saved">Salvati</Nav.Link>
                         </Nav>
