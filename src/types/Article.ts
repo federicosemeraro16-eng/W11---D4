@@ -3,6 +3,7 @@ export interface ArticleDataFormat {
     image_url : string
     title : string
     summary : string
+    url : string
 }
 
 
