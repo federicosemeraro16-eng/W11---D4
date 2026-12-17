@@ -40,3 +40,6 @@ export const useFetch = <T>(url: string): FetchState<T> => {
     }, [url])
     return { data, isLoading, fetchError }
 }
+
+
+
